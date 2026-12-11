@@ -352,9 +352,14 @@ async function update(body, unixtime) {
 
       console.log(body);
 
-      updatedData.umpanbalik = body.feedback;
+      if (body.feedback !== undefined) {
+        updatedData.umpanbalik = body.feedback;
+      }
+      if (body.diff_debit_adjust !== undefined) {
+        updatedData.debit2 = body.diff_debit_adjust; // old: adjust disimpan di debit2
+      }
 
-      updatedData.save();
+      await updatedData.save();
     } else {
       const DynamicNewModel = defineDynamicNewModel(body.ids);
       await DynamicNewModel.sync();
@@ -367,9 +372,14 @@ async function update(body, unixtime) {
       if (body.status) {
         updatedData.status_1h = body.status;
       }
-      updatedData.umpanbalik = body.feedback;
+      if (body.feedback !== undefined) {
+        updatedData.umpanbalik = body.feedback;
+      }
+      if (body.diff_debit_adjust !== undefined) {
+        updatedData.debitAdjust = body.diff_debit_adjust; // old: adjust disimpan di debit2
+      }
 
-      updatedData.save();
+      await updatedData.save();
     }
 
     return {
