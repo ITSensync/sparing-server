@@ -168,11 +168,14 @@ async function add(req) {
     // ======================
     // PARALLEL EXECUTION
     // ======================
+    const isFresh = Date.now() + 7 * 60 * 60 * 1000 - new Date(input.createdAt).getTime()
+      < 5 * 60 * 1000;
+
     const [result] = await Promise.all([
       Model.upsert(formattedBody), // insert/update tanpa findOne
-      Device.update(inputDevice, {
+      isFresh ? Device.update(inputDevice, {
         where: { id_device: input.ids },
-      }),
+      }) : null,
     ]);
 
     return {
